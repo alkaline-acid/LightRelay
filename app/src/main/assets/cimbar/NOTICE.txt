@@ -1,0 +1,12 @@
+The bundled page and interaction code derive from AirScan-QR, by Jack/topcss,
+at commit dc9ab8ea22a0ec271af906aebf6c4f961e61dc98, licensed under the MIT License.
+Original source:
+https://github.com/topcss/AirScan-QR/tree/dc9ab8ea22a0ec271af906aebf6c4f961e61dc98
+
+The bundled libcimbar JavaScript and WebAssembly are unmodified releases from
+libcimbar v0.6.9, licensed under the Mozilla Public License 2.0.
+Exact source, including build instructions and bundled component licenses:
+https://github.com/sz3/libcimbar/tree/v0.6.9
+https://github.com/sz3/libcimbar/blob/v0.6.9/WASM.md
+Exact executable distribution:
+https://github.com/sz3/libcimbar/releases/download/v0.6.9/cimbar.wasm.tar.gz

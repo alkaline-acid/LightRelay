@@ -1,0 +1,12 @@
+<resources>
+    <style name="LightRelayTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
+        <item name="android:windowBackground">?attr/colorSurface</item>
+    </style>
+    <style name="AppTheme" parent="LightRelayTheme" />
+    <style name="LightRelayOutlined" parent="ThemeOverlay.Material3Expressive">
+        <item name="materialButtonStyle">@style/Widget.Material3Expressive.Button.OutlinedButton</item>
+    </style>
+    <style name="LightRelayTonal" parent="ThemeOverlay.Material3Expressive">
+        <item name="materialButtonStyle">@style/Widget.Material3Expressive.Button.TonalButton</item>
+    </style>
+</resources>
