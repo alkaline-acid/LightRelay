@@ -1,12 +1,12 @@
-# 光传 · LightRelay 1.7
+# 光传 · LightRelay
 
-Android 8.0 及以上。两部手机各装一份，打开飞行模式即可使用。文件字节编码进动态二维码，由屏幕和后置摄像头传输。APK 使用相机和安装相关权限。
+简体中文 · [English](README.en.md)
 
-界面采用 Material 3 Expressive。模式按钮选中态使用动态主题的 Secondary Container，未选中态使用 Surface Container High。二维码颜色由编码协议决定。
+使用动态二维码在两部设备间传输文件，无需 Wi-Fi、蓝牙或 USB 连接。采用精美的 Material 3 Expressive 界面，支持传输文件、媒体、剪贴板内容、文件夹和应用安装包。
 
 ## 下载
 
-从本仓库的 Releases 下载与版本对应的 APK。Android 8.0（API 26）及以上可安装。
+从 [GitHub Releases](https://github.com/alkaline-acid/LightRelay/releases/latest) 下载 APK，适用于 Android 8.0（API 26）及以上。
 
 ## 使用
 
@@ -30,6 +30,7 @@ Android 8.0 及以上。两部手机各装一份，打开飞行模式即可使�
 ## CIMBAR 高速传输
 
 发送页的「彩色」使用 CIMBAR，默认 B 码型。选好文件、媒体、剪贴板、文件夹或应用包后，点「开始播放」即开始编码。接收页选择「彩色」后点「启动相机」，自动识别四种 CIMBAR 码型。
+
 | 码型 | 画幅 | 每帧有效喷泉数据约值 | 场景 |
 | --- | --- | ---: | --- |
 | B | 1024×1024 | 7,428 B | 默认，兼顾速度和识别 |
@@ -50,18 +51,6 @@ CIMBAR 使用 AirScan-QR 的 Web 交互和官方 libcimbar v0.6.9 WASM，在 And
 - 黑白延续 LRQ1，可与旧版光传的黑白模式互传。
 - 数据包带传输 ID、块序号和 CRC32。控制包携带文件名、大小、类型和 SHA-256。接收端按偏移写盘、去重，完整通过 SHA-256 后才启用导出。文件名和内容通过二维码明文传输，SHA-256 用于完整性校验。
 - 光传使用 ZXing 3.5.3。许可及通知见 `third_party/`。
-
-## 构建
-
-使用 Android Studio 打开此目录，安装 Android SDK 35 和 JDK 17。也可以运行 `./gradlew assembleDebug`（Windows 使用 `gradlew.bat assembleDebug`）。生成文件位于 `app/build/outputs/apk/debug/`。自行构建的 APK 需用同一签名才能覆盖安装已有版本。
-
-Linux 或 macOS 可使用 `build-apk.sh` 构建并签名。设置 `APK_KEYSTORE` 和 `APK_KEY_ALIAS`，默认使用 Android SDK 中的 Build Tools 35.0.0，也可设置 `ANDROID_BUILD_TOOLS`。可将 APK 输出路径作为参数传入。
-
-## 验证
-
-将 `ZXING_JAR` 指向 ZXing 3.5.3 的 core JAR 后运行 `./test-optical.sh`，检查黑白和彩色编码、模拟 NV21 摄像头、解码和落盘。测试覆盖乱序、漏读后的重播、旧版接收的数据恢复、重复、续扫、写盘失败重试、校验失败和空文件。
-
-运行 `./gradlew :app:lintRelease :app:testDebugUnitTest` 执行 Android 静态检查和界面测试。CIMBAR Web 测试位于 `tests/test_cimbar.py` 和 `tests/test_cimbar_ui.py`，使用 Python Playwright 和 Chromium。实机测试可开启飞行模式并关闭 Wi-Fi 和蓝牙，分别扫描文本、照片和应用包，再比较导出的文件字节。
 
 ## 上游与第三方许可
 
